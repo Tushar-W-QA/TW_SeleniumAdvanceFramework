@@ -1,4 +1,4 @@
-package org.tusharwaraddtsw;
+package org.tusharwaraddtsw.tests.sampleTestCases;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.edge.EdgeDriver;
