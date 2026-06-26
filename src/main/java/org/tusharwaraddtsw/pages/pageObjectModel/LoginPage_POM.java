@@ -2,12 +2,17 @@ package org.tusharwaraddtsw.pages.pageObjectModel;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.tusharwaraddtsw.base.CommonToAllPage;
+import org.tusharwaraddtsw.utils.PropertiesReader;
 
-public class LoginPage_POM {
+import java.io.IOException;
+
+public class LoginPage_POM extends CommonToAllPage {
 
     WebDriver driver;
-    // Create Default Constructor
-    public LoginPage_POM(WebDriver driver){
+
+    //  Create Default Constructor
+    public LoginPage_POM(WebDriver driver) {
         this.driver = driver;
 
     }
@@ -21,31 +26,40 @@ public class LoginPage_POM {
 
 
     // PageActions
-    public String loginToVWOPageWithInvalidCredentials(String user, String pwd){
-        driver.findElement(userName).sendKeys(user);
-        driver.findElement(passWord).sendKeys(pwd);
-        driver.findElement(signInButton).click();
+    public String loginToVWOPageWithInvalidCredentials(String user, String pwd) throws IOException {
+        driver.get(PropertiesReader.readKey("url"));
+        enterInput(userName, user);
+        enterInput(passWord, pwd);
+        clickElement(signInButton);
 
         // page hold for 3 secs
-         try{
-             Thread.sleep(3000);
-         } catch (InterruptedException e){
-             throw new RuntimeException(e);
-         }
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
 
-         // Neagtive Scenario
+        // Neagtive Scenario
 
         String error_message_text = driver.findElement(errorMessage).getText();
-         return error_message_text;
+        return error_message_text;
 
     }
 
-    public void loginToVWOPageWithvalidCredentials(String user, String pwd){
-        driver.findElement(userName).sendKeys(user);
-        driver.findElement(passWord).sendKeys(pwd);
-        driver.findElement(signInButton).click();
+    public void loginToVWOPageWithValidCredentials(String user, String pwd) throws IOException {
+        driver.get(PropertiesReader.readKey("url"));
+        enterInput(userName, user);
+        enterInput(passWord, pwd);
+        clickElement(signInButton);
+
+        // page hold for 3 secs
+        try {
+            Thread.sleep(15000);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+
+        }
+
 
     }
-
-
 }

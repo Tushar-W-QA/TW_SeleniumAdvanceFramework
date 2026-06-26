@@ -1,4 +1,4 @@
 package org.tusharwaraddtsw.utils;
 
-public class excelReader {
+public class ExcelReader {
 }
